@@ -67,6 +67,38 @@
   .benefit h3{font-size:19px;margin-bottom:6px}
   .benefit p{color:var(--muted);font-size:15.5px}
 
+  /* Voordeur naar Skool */
+  .hero-note{display:flex;align-items:center;gap:12px;max-width:620px;margin:30px auto 0;padding:14px 18px;background:#fff;border:1px solid rgba(11,34,66,.1);border-radius:14px;text-align:left;font-size:15px;color:var(--muted)}
+  .hero-note b{color:var(--ink)}
+  .hero-note .ico{font-size:22px;flex:none}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:40px;counter-reset:stap}
+  .step{position:relative;background:#fff;border-radius:var(--radius);padding:24px 24px 22px 74px;border:1px solid rgba(15,27,45,.06)}
+  .step::before{counter-increment:stap;content:counter(stap);position:absolute;left:22px;top:22px;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;display:grid;place-items:center}
+  .step h3{font-size:17px;margin-bottom:4px}
+  .step p{color:var(--muted);font-size:15px}
+  @media (max-width:800px){.steps{grid-template-columns:1fr}}
+
+  /* Taalkeuze */
+  .nav-right{display:flex;align-items:center;gap:14px}
+  .langs{display:flex;gap:2px;background:rgba(11,34,66,.06);border-radius:999px;padding:3px}
+  .langs button{font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.04em;border:0;background:none;color:var(--muted);padding:5px 9px;border-radius:999px;cursor:pointer}
+  .langs button:hover{color:var(--ink)}
+  .langs button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(11,34,66,.15)}
+  .nav ul,.nav .logo,.nav .btn{white-space:nowrap}
+  .nav ul{gap:22px}
+  @media (max-width:1080px){.nav ul{display:none}}
+  .nav .wrap{gap:24px}
+  @media (max-width:560px){.nav .logo span.logo-text{display:none}}
+  @media (max-width:380px){.nav-right .btn-small{display:none}}
+  .lang-overlay{position:fixed;inset:0;z-index:60;background:rgba(11,34,66,.55);display:none;align-items:center;justify-content:center;padding:20px}
+  .lang-overlay.open{display:flex}
+  .lang-box{position:relative;background:#fff;border-radius:22px;max-width:520px;width:100%;padding:34px 32px 30px;box-shadow:0 20px 60px rgba(11,34,66,.35);border-top:6px solid var(--bike)}
+  .lang-box h2{font-size:28px;letter-spacing:-.02em;margin-bottom:12px}
+  .lang-box p{color:var(--muted);margin-bottom:14px}
+  .lang-box p strong{color:var(--ink)}
+  .lang-box .btn{margin-top:8px}
+  .lang-close{position:absolute;top:14px;right:16px;border:0;background:none;font-size:26px;line-height:1;color:var(--muted);cursor:pointer}
+
   /* Skool-functies */
   .skool{background:#fff}
   .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -156,15 +188,22 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="logo" href="#top"><img src="img/Nederlandse-Triathlon-Academie-logo-rond%201.png" alt="" width="44" height="44">Nederlandse Triathlon Academie</a>
+    <a class="logo" href="#top"><img src="img/Nederlandse-Triathlon-Academie-logo-rond%201.png" alt="" width="44" height="44"><span class="logo-text">Nederlandse Triathlon Academie</span></a>
     <ul>
       <li><a href="#academie">De academie</a></li>
       <li><a href="#community">Community</a></li>
-      <li><a href="#live">28 december</a></li>
       <li><a href="#lidmaatschap">Lidmaatschap</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <a class="btn btn-primary btn-small" href="https://www.skool.com/triathlon-academie-nederland-9685">Word lid</a>
+    <div class="nav-right">
+      <div class="langs" role="group" aria-label="Taal / Language">
+        <button type="button" data-lang="nl" aria-pressed="true">NL</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="de" aria-pressed="false">DE</button>
+        <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+      <a class="btn btn-primary btn-small" href="https://www.skool.com/triathlon-academie-nederland-9685">Word lid</a>
+    </div>
   </div>
 </header>
 
@@ -175,11 +214,12 @@
       <img class="hero-logo" src="img/Nederlandse-Triathlon-Academie-logo%202.png" alt="TRI NL – Nederlandse Triathlon Academie" width="1774" height="931">
       <a class="launch" href="#live"><b>Ma 28 dec · 19:30</b>De academie gaat live tijdens het webinar met Evert Scheltinga →</a>
       <h1>Alles voor de triatleet, <span>op één plek.</span></h1>
-      <p class="lead">De Nederlandse Triathlon Academie is de online leeromgeving voor triatleten. Van je eerste sprint tot de hele afstand: kennis, planning en een community van triatleten die met je meedenkt, meetraint en je vooruit helpt.</p>
+      <p class="lead">De Nederlandse Triathlon Academie is de online academie voor triatleten. Van je eerste sprint tot de hele afstand: kennis, planning en een community van triatleten die met je meedenkt, meetraint en je vooruit helpt.</p>
       <div class="actions">
         <a class="btn btn-primary" href="https://www.skool.com/triathlon-academie-nederland-9685">Gratis lid worden →</a>
         <a class="btn btn-ghost" href="#academie">Wat is de academie?</a>
       </div>
+      <p class="hero-note"><span class="ico" aria-hidden="true">🚪</span><span>Deze website is de voordeur van de academie. <b>De academie zelf vind je op Skool:</b> daar vinden de community, de cursussen en de live sessies plaats.</span></p>
     </div>
     <div class="stripes" aria-hidden="true"><div></div><div></div></div>
   </section>
@@ -222,7 +262,7 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Zo werkt de community</h2>
-        <p>De academie draait op Skool: één omgeving voor gesprekken, cursussen en live sessies. In de browser of in de app op je telefoon.</p>
+        <p>Op deze website lees je wat de academie is. De academie zelf draait op Skool: één online omgeving voor gesprekken, cursussen en live sessies, in de browser of in de app op je telefoon.</p>
       </div>
       <div class="features">
         <div class="feature"><div class="ico">💬</div><h3>Community-feed</h3><p>Berichten en reacties, geordend per onderwerp: zwemmen, fietsen, lopen, wedstrijden. Alles blijft bewaard en is doorzoekbaar.</p><div class="gain"><b>Voor jou:</b> snel antwoord, en een vraag die al eens gesteld is vind je direct terug.</div></div>
@@ -230,7 +270,7 @@
         <div class="feature"><div class="ico">📅</div><h3>Kalender</h3><p>Alle webinars en live sessies op één plek, in jouw tijdzone, met een herinnering vooraf en één klik om mee te doen.</p><div class="gain"><b>Voor jou:</b> je mist geen sessie, ook niet die van 28 december.</div></div>
         <div class="feature"><div class="ico">🎥</div><h3>Live sessies</h3><p>Webinars en vragenrondes vinden plaats in de community zelf. Je stelt je vraag live aan de spreker.</p><div class="gain"><b>Voor jou:</b> rechtstreeks leren van ervaren triatleten en coaches.</div></div>
         <div class="feature"><div class="ico">✉️</div><h3>Chat</h3><p>Stuur andere leden een direct bericht, bijvoorbeeld om af te spreken of iets één-op-één door te praten.</p><div class="gain"><b>Voor jou:</b> trainingsmaatjes en contacten met triatleten in je buurt.</div></div>
-        <div class="feature"><div class="ico">🏆</div><h3>Punten en levels</h3><p>Wie helpt en meedoet, krijgt likes en punten en stijgt in level. Het leaderboard laat zien wie het meest bijdraagt.</p><div class="gain"><b>Voor jou:</b> een extra stok achter de deur, en erkenning als je anderen helpt.</div></div>
+        <div class="feature"><div class="ico">🏆</div><h3>Punten en levels</h3><p>Skool komt uit de Amerikaanse cultuur, en dat zie je terug: wie bijdraagt, verdient punten en stijgt in level. Een leuke extra, maar bij ons draait het om iets anders: elkaar verder helpen.</p><div class="gain"><b>Voor jou:</b> een community waarin helpen vanzelfsprekend is, met of zonder punten.</div></div>
         <div class="feature"><div class="ico">📍</div><h3>Ledenkaart</h3><p>Op de kaart zie je waar andere leden wonen, als zij dat willen delen.</p><div class="gain"><b>Voor jou:</b> samen trainen of samen naar een wedstrijd met leden uit de regio.</div></div>
         <div class="feature"><div class="ico">📱</div><h3>App voor iOS en Android</h3><p>Alles wat in de browser kan, kan ook in de app, met meldingen op je telefoon.</p><div class="gain"><b>Voor jou:</b> even meelezen na je training of tussendoor een vraag stellen.</div></div>
         <div class="feature"><div class="ico">🔍</div><h3>Zoeken</h3><p>Eén zoekbalk voor berichten, lessen en leden tegelijk.</p><div class="gain"><b>Voor jou:</b> in een paar seconden bij het antwoord dat je zoekt.</div></div>
@@ -256,7 +296,12 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Zo word je lid</h2>
-        <p>De academie draait in onze eigen online community op Skool. Begin gratis en doe meteen mee met de community. Stap over op Premium zodra de cursussen beschikbaar zijn.</p>
+        <p>Lid worden doe je op Skool, waar de academie draait. Begin gratis en doe meteen mee met de community. Stap over op Premium zodra de cursussen beschikbaar zijn.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Klik op 'Gratis lid worden'</h3><p>Je gaat van deze website naar de academie op Skool.</p></div>
+        <div class="step"><h3>Maak een gratis account aan</h3><p>Of log in, als je al een Skool-account hebt.</p></div>
+        <div class="step"><h3>Je bent binnen</h3><p>Stel je voor in de community en zet 28 december in je agenda.</p></div>
       </div>
       <div class="plans">
         <div class="plan">
@@ -314,10 +359,43 @@
 <footer>
   <div class="wrap">
     <span>© <span id="jaar">2026</span> Nederlandse Triathlon Academie</span>
-    <span>tri-nl.nl · <a href="mailto:info@tri-nl.nl">info@tri-nl.nl</a></span>
+    <span>tri-nl.nl is de voordeur van de academie. De academie zelf vind je op <a href="https://www.skool.com/triathlon-academie-nederland-9685">Skool</a>.</span>
+    <span><a href="mailto:info@tri-nl.nl">info@tri-nl.nl</a></span>
   </div>
 </footer>
 <script>document.getElementById('jaar').textContent=new Date().getFullYear();</script>
+<div class="lang-overlay" id="lang-overlay">
+  <div class="lang-box" role="dialog" aria-modal="true" aria-labelledby="lang-title">
+    <button type="button" class="lang-close" id="lang-close" aria-label="Close">×</button>
+    <h2 id="lang-title"></h2>
+    <p id="lang-p1"></p>
+    <p id="lang-p2"></p>
+    <a class="btn btn-primary" id="lang-cta" href="https://www.skool.com/triathlon-academie-nederland-9685"></a>
+  </div>
+</div>
+<script>
+(function(){
+  var T={
+    en:{t:'Welcome!',p1:'For now, the <strong>Nederlandse Triathlon Academie</strong> runs in Dutch: our courses, posts and live sessions are in Dutch.',p2:'But <strong>everyone is welcome</strong>. This website is our front door; the academy itself takes place on Skool. Join us there!',c:'Join the academy on Skool →',x:'Close'},
+    de:{t:'Willkommen!',p1:'Die <strong>Nederlandse Triathlon Academie</strong> ist vorerst niederländischsprachig: Kurse, Beiträge und Live-Sessions finden auf Niederländisch statt.',p2:'Trotzdem ist <strong>jeder herzlich willkommen</strong>. Diese Website ist unsere Eingangstür, die Akademie selbst findet auf Skool statt. Mach mit!',c:'Zur Akademie auf Skool →',x:'Schließen'},
+    fr:{t:'Bienvenue !',p1:'Pour l’instant, la <strong>Nederlandse Triathlon Academie</strong> se déroule en néerlandais : les cours, les publications et les sessions en direct sont en néerlandais.',p2:'Mais <strong>tout le monde est le bienvenu</strong>. Ce site est notre porte d’entrée ; l’académie elle-même se trouve sur Skool. Rejoignez-nous !',c:'Rejoindre l’académie sur Skool →',x:'Fermer'}
+  };
+  var ov=document.getElementById('lang-overlay'), box=ov.querySelector('.lang-box'), btns=document.querySelectorAll('.langs button');
+  function zet(l){btns.forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===l?'true':'false');});}
+  function open(l){var x=T[l];box.lang=l;
+    document.getElementById('lang-title').textContent=x.t;
+    document.getElementById('lang-p1').innerHTML=x.p1;
+    document.getElementById('lang-p2').innerHTML=x.p2;
+    document.getElementById('lang-cta').textContent=x.c;
+    document.getElementById('lang-close').setAttribute('aria-label',x.x);
+    zet(l);ov.classList.add('open');document.getElementById('lang-close').focus();}
+  function dicht(){ov.classList.remove('open');zet('nl');}
+  btns.forEach(function(b){b.onclick=function(){var l=b.getAttribute('data-lang');if(l==='nl')dicht();else open(l);};});
+  document.getElementById('lang-close').onclick=dicht;
+  ov.onclick=function(e){if(e.target===ov)dicht();};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.classList.contains('open'))dicht();});
+})();
+</script>
 <div class="cookie" id="cookie" role="dialog" aria-label="Cookies">
   <p>We gebruiken cookies van Meta (Facebook/Instagram) om te meten hoe bezoekers onze site vinden en om relevante advertenties te tonen. Ga je hiermee akkoord?</p>
   <div class="row"><button class="ok" id="cookie-ok">Akkoord</button><button id="cookie-no">Weigeren</button></div>
