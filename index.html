@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nederlandse Triathlon Academie</title>
-<meta name="description" content="De Nederlandse Triathlon Academie: alles wat je als triatleet wilt weten, op één plek. Word gratis lid van onze online community.">
+<meta name="description" content="De Nederlandse Triathlon Academie: alles wat je als triatleet wilt weten, op één plek. Word gratis lid van onze online community en wees erbij als de academie op 28 december live gaat.">
 <link rel="icon" type="image/png" href="img/Nederlandse-Triathlon-Academie-logo-rond%201.png">
 <meta property="og:image" content="https://tri-nl.nl/img/Nederlandse-Triathlon-Academie-logo-rond%201.png">
 <style>
@@ -56,6 +56,27 @@
   .stripes div:nth-child(1){background:var(--run);width:70%;margin-left:12%}
   .stripes div:nth-child(2){background:var(--water);width:60%;margin-left:32%}
 
+  .launch{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:var(--ink);color:#fff;border-radius:999px;padding:8px 18px 8px 8px;font-size:15px;font-weight:600;text-decoration:none;margin-bottom:22px}
+  .launch b{background:var(--bike);border-radius:999px;padding:4px 12px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+
+  /* Community-voordelen */
+  .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:900px){.benefits{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.benefits{grid-template-columns:1fr}}
+  .benefit{background:#fff;border-radius:var(--radius);padding:28px;border:1px solid rgba(15,27,45,.06);border-top:4px solid var(--bike)}
+  .benefit h3{font-size:19px;margin-bottom:6px}
+  .benefit p{color:var(--muted);font-size:15.5px}
+
+  /* Lancering */
+  .launch-band{background:var(--ink);color:#fff;border-radius:24px;padding:44px 40px;display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center}
+  .launch-date{background:var(--bike);border-radius:20px;padding:18px 24px;text-align:center;line-height:1}
+  .launch-date strong{display:block;font-size:56px;letter-spacing:-.02em}
+  .launch-date em{display:block;font-style:normal;font-size:20px;font-weight:800;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.4)}
+  .launch-date span{display:block;font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-top:6px}
+  .launch-band h2{font-size:clamp(26px,3.4vw,38px);line-height:1.12;letter-spacing:-.02em;margin-bottom:12px}
+  .launch-band p{color:#c9d2e0;font-size:17.5px;margin-bottom:24px;max-width:58ch}
+  @media (max-width:640px){.launch-band{grid-template-columns:1fr;padding:32px 24px;gap:22px}.launch-date{justify-self:start}}
+
   /* Secties */
   section{padding:96px 0}
   .section-head{max-width:640px;margin-bottom:48px}
@@ -92,12 +113,14 @@
 
   /* Partners */
   .partners{background:#fff}
-  .partner-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
-  .partner{border:1px solid rgba(15,27,45,.1);border-radius:var(--radius);padding:30px;text-decoration:none;display:block;transition:border-color .15s,transform .15s}
-  .partner:hover{border-color:var(--bike);transform:translateY(-2px)}
-  .partner strong{display:block;font-size:24px;letter-spacing:-.01em;margin-bottom:6px}
-  .partner span{color:var(--muted)}
-  .partner em{display:block;margin-top:14px;font-style:normal;font-weight:700;color:var(--bike)}
+  .partner-split{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;align-items:center;position:relative;padding-left:32px}
+  .partner-split::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:6px;border-radius:999px;background:linear-gradient(var(--run),var(--bike),var(--water))}
+  .partner-name h2{font-size:clamp(36px,4.6vw,54px);line-height:1;letter-spacing:-.03em;margin-bottom:22px}
+  .partner-name .btn{color:var(--ink);padding:11px 22px;font-size:15px}
+  .partner-name .btn:hover{color:var(--bike)}
+  .partner-split p{color:var(--muted);font-size:19px;line-height:1.65}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--bike);margin-bottom:10px}
+  @media (max-width:760px){.partner-split{grid-template-columns:1fr;gap:24px;padding-left:24px}}
 
   /* Contact */
   .contact{background:var(--bike);color:#fff;text-align:center}
@@ -123,8 +146,9 @@
     <a class="logo" href="#top"><img src="img/Nederlandse-Triathlon-Academie-logo-rond%201.png" alt="" width="44" height="44">Nederlandse Triathlon Academie</a>
     <ul>
       <li><a href="#academie">De academie</a></li>
+      <li><a href="#community">Community</a></li>
+      <li><a href="#live">28 december</a></li>
       <li><a href="#lidmaatschap">Lidmaatschap</a></li>
-      <li><a href="#partners">Gelreman</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <a class="btn btn-primary btn-small" href="https://www.skool.com/triathlon-academie-nederland-9685">Word lid</a>
@@ -136,8 +160,9 @@
   <section class="hero">
     <div class="wrap">
       <img class="hero-logo" src="img/Nederlandse-Triathlon-Academie-logo%202.png" alt="TRI NL – Nederlandse Triathlon Academie" width="1774" height="931">
+      <a class="launch" href="#live"><b>Ma 28 dec · 19:30</b>De academie gaat live tijdens het webinar met Evert Scheltinga →</a>
       <h1>Alles voor de triatleet, <span>op één plek.</span></h1>
-      <p class="lead">De Nederlandse Triathlon Academie is de online leeromgeving voor triatleten. Van je eerste sprint tot de hele afstand: kennis, planning en een community die met je meetraint.</p>
+      <p class="lead">De Nederlandse Triathlon Academie is de online leeromgeving voor triatleten. Van je eerste sprint tot de hele afstand: kennis, planning en een community van triatleten die met je meedenkt, meetraint en je vooruit helpt.</p>
       <div class="actions">
         <a class="btn btn-primary" href="https://www.skool.com/triathlon-academie-nederland-9685">Gratis lid worden →</a>
         <a class="btn btn-ghost" href="#academie">Wat is de academie?</a>
@@ -163,11 +188,41 @@
     </div>
   </section>
 
+  <section id="community" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Wat heb je aan de community?</h2>
+        <p>Triathlon train je vaak alleen, maar je hoeft het niet alleen uit te zoeken. In de community haal én breng je kennis: van beginner tot ervaren triatleet, van sprint tot hele afstand.</p>
+      </div>
+      <div class="benefits">
+        <div class="benefit"><h3>Antwoord op je vragen</h3><p>Loop je vast met je zwemtechniek, je schema of je eerste wissel? Stel je vraag en krijg antwoord van triatleten die het al eens hebben meegemaakt.</p></div>
+        <div class="benefit"><h3>Live webinars</h3><p>Leer rechtstreeks van ervaren triatleten en stel ze je vragen. Alle sessies staan in de community-kalender, zodat je niets mist.</p></div>
+        <div class="benefit"><h3>Ervaringen delen</h3><p>Deel je trainingen, wedstrijden en twijfels met mensen die precies begrijpen waar je mee bezig bent. Dat motiveert, ook in de winter.</p></div>
+        <div class="benefit"><h3>Je bepaalt mee</h3><p>We bouwen de academie samen met de leden op. Jouw vragen en wensen bepalen welke cursussen en onderwerpen er als eerste komen.</p></div>
+        <div class="benefit"><h3>Als eerste erbij</h3><p>Leden horen het eerst als er nieuwe content is en krijgen als eerste de kans om over te stappen op Premium.</p></div>
+        <div class="benefit"><h3>Gratis en vrijblijvend</h3><p>Lid worden kost niets en je zit nergens aan vast. Kijk rustig rond en doe mee op je eigen niveau, van eerste sprint tot hele afstand.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="live" style="padding-top:0">
+    <div class="wrap">
+      <div class="launch-band">
+        <div class="launch-date"><strong>28</strong><span>december</span><em>19:30</em></div>
+        <div>
+          <h2>De academie gaat live tijdens het webinar met Evert Scheltinga</h2>
+          <p>Op maandag 28 december om 19:30 openen we de Nederlandse Triathlon Academie met een live webinar met Evert Scheltinga, oud-Nederlands kampioen op de lange afstand en coach. Ideaal als je in 2027 je eerste (hele) triathlon wilt doen. Word nu gratis lid van de community, dan zie je het webinar in de kalender en ben je er vanaf het begin bij.</p>
+          <a class="btn btn-primary" href="https://www.skool.com/triathlon-academie-nederland-9685">Gratis lid worden en erbij zijn →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="lidmaatschap" style="padding-top:0">
     <div class="wrap">
       <div class="section-head">
         <h2>Zo word je lid</h2>
-        <p>De academie draait in onze eigen online community op Skool. Begin gratis, en stap over op Premium zodra de cursussen live gaan.</p>
+        <p>De academie draait in onze eigen online community op Skool. Begin gratis en doe meteen mee met de community. Stap over op Premium zodra de cursussen beschikbaar zijn.</p>
       </div>
       <div class="plans">
         <div class="plan">
@@ -175,8 +230,10 @@
           <h3>Gratis lid</h3>
           <div class="price">€ 0, voor altijd</div>
           <ul>
-            <li>Toegang tot de community-kalender</li>
-            <li>Op de hoogte van nieuwe content</li>
+            <li>Meedoen in de community: vragen stellen en ervaringen delen</li>
+            <li>Live webinars via de community-kalender, te beginnen met Evert Scheltinga op 28 december om 19:30</li>
+            <li>Meebeslissen over nieuwe cursussen en onderwerpen</li>
+            <li>Als eerste op de hoogte van nieuwe content</li>
             <li>Als eerste kans op Premium</li>
           </ul>
           <a class="btn btn-primary" href="https://www.skool.com/triathlon-academie-nederland-9685">Gratis aanmelden</a>
@@ -198,12 +255,13 @@
 
   <section id="partners" class="partners">
     <div class="wrap">
-      <div class="section-head">
-        <h2>In samenwerking met</h2>
-        <p>De academie start samen met Gelreman.</p>
-      </div>
-      <div class="partner-row">
-        <a class="partner" href="https://www.gelreman.nl" target="_blank" rel="noopener"><strong>Gelreman</strong><span>Partner van de academie</span><em>Bezoek website →</em></a>
+      <div class="partner-split">
+        <div class="partner-name">
+          <div class="eyebrow">In samenwerking met</div>
+          <h2>Gelreman</h2>
+          <a class="btn btn-ghost" href="https://www.gelreman.nl" target="_blank" rel="noopener">Bezoek de website →</a>
+        </div>
+        <p>De academie start samen met een triathlonorganisatie die weet wat er bij een wedstrijd komt kijken. Die ervaring brengen we samen met de kennis van coaches en atleten, op één plek voor iedere triatleet.</p>
       </div>
     </div>
   </section>
